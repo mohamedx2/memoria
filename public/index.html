@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mémoria — L’Archiveur de l’Instant T</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🗂️</span>
+                <h1>Mémoria</h1>
+            </div>
+            <p class="subtitle">L'Archiveur de l'Instant T</p>
+        </header>
+
+        <section class="capture-section">
+            <div class="input-group">
+                <input type="url" id="urlInput" placeholder="Coller l'URL d'un article ici..." required>
+                <button id="captureBtn">Capturer</button>
+            </div>
+            <div class="options-bar">
+                <div class="format-toggle">
+                    <button class="active" data-format="markdown">Markdown</button>
+                    <button data-format="text">Texte</button>
+                    <button data-format="json">JSON</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-header">
+                <h2 id="resultTitle">Titre de l'article</h2>
+                <div class="actions">
+                    <button id="copyBtn">Copier</button>
+                    <button id="downloadBtn">Télécharger</button>
+                </div>
+            </div>
+            <div class="result-content">
+                <pre><code id="contentDisplay"></code></pre>
+            </div>
+        </section>
+
+        <section id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Extraction en cours...</p>
+        </section>
+
+        <footer>
+            <p>Poussé par le moteur de lisibilité Mémoria Core</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
